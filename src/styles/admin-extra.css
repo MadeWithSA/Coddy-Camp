@@ -1,0 +1,67 @@
+/* Admin panel qo'shimchalari: animatsiyalar, modal/switch moslashuvi, mobil ko'rinish */
+.admin .sidebar .brand{background:transparent;padding:6px 8px;--logo:#fff}
+.admin .sidebar .brand svg{height:40px;width:auto;display:block}
+.admin .sidebar .brand .t-sub{fill:#9fb0d6}
+.admin .sidebar a{transition:background .25s,color .25s,transform .25s}
+.admin .sidebar a:hover{transform:translateX(4px)}
+.admin .sidebar a span{display:inline-block;transition:transform .3s}
+.admin .sidebar a:hover span{transform:scale(1.25) rotate(-8deg)}
+.admin .top{backdrop-filter:blur(10px);background:color-mix(in srgb,var(--card) 88%,transparent)}
+.admin .content{animation:pageIn .45s ease both}
+.admin .box.rise{animation:pageIn .55s cubic-bezier(.2,.7,.2,1) both;transition:transform .3s,border-color .3s}
+.admin .box.rise:hover{transform:translateY(-4px);border-color:var(--primary)}
+.admin .box .ic{transition:transform .3s}
+.admin .box:hover .ic{transform:scale(1.2) rotate(-8deg)}
+.admin .bars div{transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.7,.2,1) both}
+.admin .btn{transition:transform .2s,box-shadow .2s}
+.admin .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,90,31,.35)}
+.admin .toolbar input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 16%,transparent)}
+.admin tbody tr{transition:background .2s}
+.admin td.act{text-align:right;width:1%}
+.admin .del{border:0;background:transparent;cursor:pointer;font-size:16px;padding:6px 8px;border-radius:8px;opacity:.55;transition:.2s}
+.admin .del:hover{opacity:1;background:#fee2e2;transform:scale(1.1)}
+.admin tr.empty td{text-align:center;color:var(--muted);padding:32px}
+.admin .login-logo{display:flex;justify-content:center;margin-bottom:14px;--logo:var(--text)}
+.admin .login-logo svg{height:46px;width:auto}
+.admin .login{animation:pop .5s cubic-bezier(.2,1.3,.4,1) both}
+.admin .login-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:14px}
+.admin .err{animation:pop .3s both}
+.admin .scrim{display:none}
+.admin .bottom-nav{display:none}
+
+@media(max-width:860px){
+  .admin .scrim{display:block;position:fixed;inset:0;background:rgba(7,11,25,.55);backdrop-filter:blur(3px);z-index:15;opacity:0;visibility:hidden;transition:.3s}
+  .admin .scrim.show{opacity:1;visibility:visible}
+  .admin .sidebar{width:min(280px,82vw);box-shadow:0 0 60px rgba(0,0,0,.4)}
+  .admin .top{padding:0 14px;height:62px}
+  .admin .top h1{font-size:17px}
+  .admin .content{padding:16px 14px 96px}
+  .admin .toolbar{flex-direction:column}
+  .admin .toolbar input{width:100%;min-width:0}
+  .admin .toolbar .btn{width:100%;padding:13px}
+  .admin .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .admin .box{padding:16px}
+  .admin .box .n{font-size:24px}
+  .admin .bars{gap:8px}
+
+  /* jadval -> kartochkalar */
+  .admin .table-wrap{background:transparent;border:0;box-shadow:none;overflow:visible}
+  .admin table,.admin tbody{display:block}
+  .admin thead{display:none}
+  .admin tbody tr{display:block;background:var(--card);border:1px solid var(--border);border-radius:16px;margin-bottom:12px;padding:6px 14px;box-shadow:var(--shadow);animation:pageIn .4s both}
+  .admin tbody td{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0;border-bottom:1px dashed var(--border);white-space:normal;text-align:right}
+  .admin tbody td::before{content:attr(data-label);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);text-align:left;flex:none}
+  .admin tbody td:first-child{font-weight:800;font-size:16px}
+  .admin tbody td.act{border-bottom:0;justify-content:flex-end;width:auto}
+  .admin tbody td.act::before{content:none}
+  .admin tbody tr.empty td{display:block;text-align:center}
+  .admin tbody tr.empty td::before{content:none}
+
+  /* pastki navigatsiya */
+  .admin .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--card);border-top:1px solid var(--border);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.12)}
+  .admin .bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:12px;font-size:11px;font-weight:700;color:var(--muted);transition:.25s}
+  .admin .bottom-nav a span{font-size:20px;transition:transform .3s}
+  .admin .bottom-nav a.active{color:var(--primary);background:color-mix(in srgb,var(--primary) 10%,transparent)}
+  .admin .bottom-nav a.active span{transform:translateY(-3px) scale(1.15)}
+  .admin .login{padding:28px 20px}
+}
