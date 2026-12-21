@@ -27,4 +27,3 @@ Manzil: `/#/admin/login` — login: `salom`, parol: `0000`
 - `src/components/` — Logo (SVG), Snow, Garland, Modal, Reveal, CountUp ...
 - `src/data.js` — kurslar, coinshop va admin demo ma'lumotlari
 - `public/img/` — rasmlar
-# Coddy-Camp
