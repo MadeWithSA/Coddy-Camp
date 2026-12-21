@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { createPortal } from 'react-dom'
 
 // Umumiy modal oyna: Esc yoki fon bosilsa yopiladi
 export default function Modal({ open, onClose, title, subtitle, children }) {
@@ -15,7 +16,8 @@ export default function Modal({ open, onClose, title, subtitle, children }) {
 
   if (!open) return null
 
-  return (
+  // Portal: modal <body> ichiga chiqariladi, shunda admin panelning sticky header/sidebar uni yopib qo'ymaydi
+  return createPortal(
     <div className="modal-back" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="modal" role="dialog" aria-modal="true">
         <button className="modal-x" onClick={onClose} aria-label="Yopish">✕</button>
@@ -23,6 +25,7 @@ export default function Modal({ open, onClose, title, subtitle, children }) {
         {subtitle && <p className="modal-sub">{subtitle}</p>}
         {children}
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
