@@ -27,3 +27,10 @@ Manzil: `/#/admin/login` — login: `salom`, parol: `0000`
 - `src/components/` — Logo (SVG), Snow, Garland, Modal, Reveal, CountUp ...
 - `src/data.js` — kurslar, coinshop va admin demo ma'lumotlari
 - `public/img/` — rasmlar
+
+## Supabase
+
+- `.env`: `VITE_SUPABASE_URL`, `VITE_SUPABASE_KEY` (Vercel'da ham shu nomlar bilan qo'shing)
+- `supabase/students.sql` — "Students" jadvalini yaratish (SQL Editor'da ishga tushiring)
+- `src/supabase.js` — klient, `src/api/students.js` — o'qish/yozish/o'chirish
+- Admin → O'quvchilar ro'yxati jadvali shu orqali ishlaydi

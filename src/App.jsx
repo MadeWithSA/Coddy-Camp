@@ -9,7 +9,8 @@ import Login from './admin/Login.jsx'
 import AdminLayout from './admin/AdminLayout.jsx'
 import Dashboard from './admin/Dashboard.jsx'
 import DataPage from './admin/DataPage.jsx'
-import { ADMIN_COURSES, ADMIN_GROUPS, ADMIN_STUDENTS, ADMIN_PAYMENTS } from './data.js'
+import StudentsPage from './admin/StudentsPage.jsx'
+import { ADMIN_COURSES, ADMIN_GROUPS, ADMIN_PAYMENTS } from './data.js'
 
 export default function App() {
   return (
@@ -29,7 +30,7 @@ export default function App() {
         <Route index element={<Dashboard />} />
         <Route path="courses" element={<DataPage title="Kurslar ro'yxati" data={ADMIN_COURSES} />} />
         <Route path="groups" element={<DataPage title="Guruhlar ro'yxati" data={ADMIN_GROUPS} />} />
-        <Route path="students" element={<DataPage title="O'quvchilar ro'yxati" data={ADMIN_STUDENTS} />} />
+        <Route path="students" element={<StudentsPage />} />
         <Route path="payments" element={<DataPage title="To'lovlar" data={ADMIN_PAYMENTS} />} />
       </Route>
 
