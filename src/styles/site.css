@@ -267,3 +267,7 @@ body .modal .success p{color:var(--muted);margin-bottom:16px}
   .reveal{opacity:1;transform:none}
   .code-body .l{width:100%}
 }
+
+/* modal ichidagi xato xabari */
+body .modal .form-error{background:#fee2e2;color:#b91c1c;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600}
+[data-theme="dark"] body .modal .form-error{background:#7f1d1d;color:#fecaca}

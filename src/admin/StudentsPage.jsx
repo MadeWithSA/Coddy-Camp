@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Modal from '../components/Modal.jsx'
 import { COURSES } from '../data.js'
 import { fetchStudents, addStudent, deleteStudent } from '../api/students.js'
+import { explainError } from '../supabase.js'
 
 const STATUSES = [
   ['Faol', 'ok'],
@@ -21,13 +22,13 @@ export default function StudentsPage() {
   const [form, setForm] = useState(EMPTY)
   const [saving, setSaving] = useState(false)
 
-  const load = async () => {
-    setLoading(true)
+  const load = async (silent = false) => {
+    if (!silent) setLoading(true)
     setError('')
     try {
       setRows(await fetchStudents())
     } catch (e) {
-      setError(e.message || "Ma'lumotlarni o'qib bo'lmadi")
+      setError(explainError(e))
     } finally {
       setLoading(false)
     }
@@ -50,11 +51,14 @@ export default function StudentsPage() {
         phone: form.phone.trim(),
         status: form.status,
       })
-      setRows([created, ...rows])
+      // Ism darhol jadvalda paydo bo'ladi (funksional setState — eskirgan qiymat muammosiz)
+      setRows((prev) => [created, ...prev])
       setOpen(false)
       setForm(EMPTY)
+      setQ('')
+      load(true) // fonda bazadagi haqiqiy ro'yxat bilan sinxronlash
     } catch (err) {
-      setError(err.message || "Saqlab bo'lmadi")
+      setError(explainError(err))
     } finally {
       setSaving(false)
     }
@@ -64,9 +68,9 @@ export default function StudentsPage() {
     if (!window.confirm(`${row.name} ni o'chirmoqchimisiz?`)) return
     try {
       await deleteStudent(row.id)
-      setRows(rows.filter((r) => r.id !== row.id))
+      setRows((prev) => prev.filter((r) => r.id !== row.id))
     } catch (err) {
-      setError(err.message || "O'chirib bo'lmadi")
+      setError(explainError(err))
     }
   }
 
@@ -82,7 +86,7 @@ export default function StudentsPage() {
       <div className="toolbar">
         <input placeholder="🔍 Qidirish..." value={q} onChange={(e) => setQ(e.target.value)} />
         <div style={{ display: 'flex', gap: 10 }}>
-          <button className="btn" style={{ background: 'var(--card)', color: 'var(--text)', border: '1px solid var(--border)' }} onClick={load}>
+          <button className="btn" style={{ background: 'var(--card)', color: 'var(--text)', border: '1px solid var(--border)' }} onClick={() => load()}>
             ⟳ Yangilash
           </button>
           <button className="btn" onClick={() => setOpen(true)}>+ O'quvchi qo'shish</button>
@@ -132,6 +136,7 @@ export default function StudentsPage() {
 
       <Modal open={open} onClose={() => setOpen(false)} title="O'quvchi qo'shish" subtitle="Ma'lumotlar Supabase'ga saqlanadi">
         <form onSubmit={submit}>
+          {error && <div className="form-error">⚠️ {error}</div>}
           <label>Ism familiya<input required value={form.name} onChange={set('name')} /></label>
           <label>Yosh<input type="number" min="5" max="25" value={form.age} onChange={set('age')} /></label>
           <label>
